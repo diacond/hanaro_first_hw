@@ -1,0 +1,20 @@
+services:
+  localdb:
+    container_name: hana8db
+    image: mysql:8.0
+    ports:
+      - 3308:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: TestdbRoot
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: hanaro # 이렇게 hanaro 붙여야된다는데,,, 다른 의견 있으시면 부탁드림다;
+      MYSQL_PASSWORD: 12345678
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --log_bin_trust_function_creators=1
+      - --default-time-zone=Asia/Seoul
+      - --innodb_ft_min_token_size=2
+      - --innodb_ft_server_stopword_table=testdb/StopWord
+    volumes:
+      - ./mysql:/var/lib/mysql
